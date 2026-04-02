@@ -1,0 +1,30 @@
+messages=[{"role": "user", "content": user_input}]
+)
+print(f"ИИ: {response}")
+
+except Exception as e:
+print(f"ИИ: Заметил ошибку ({e}), но продолжаю работать!")
+
+
+# Запуск ИИ в фоне
+threading.Thread(target=ai_control, daemon=True).start()
+
+
+def draw():
+screen.clear()
+screen.fill((30, 30, 30))
+
+# Текст-подсказка
+screen.draw.text(f"Шаг: {base_step} px | Позиция: {ball.pos}", (10, 10), color="gray")
+
+if show_ball:
+ball.draw()
+
+
+def update():
+# Ограничение физических координат (на всякий случай)
+ball.x = max(0, min(WIDTH, ball.x))
+ball.y = max(0, min(HEIGHT, ball.y))
+
+
+pgzrun.go()
